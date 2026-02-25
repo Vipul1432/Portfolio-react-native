@@ -22,7 +22,8 @@
         "backgroundColor": "#070711"
       },
       "package": "com.vipulkumar.portfolio",
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "softwareKeyboardLayoutMode": "pan"
     },
     "web": {
       "favicon": "./assets/favicon.png"

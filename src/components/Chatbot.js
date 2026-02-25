@@ -84,43 +84,48 @@ export default function Chatbot() {
 
             <Modal visible={visible} animationType="slide" transparent onRequestClose={() => setVisible(false)}>
                 <View style={s.overlay}>
-                    <SafeAreaView style={s.sheet} edges={['bottom']}>
-                        {/* Header */}
-                        <LinearGradient colors={['#7c3aed', '#4f46e5']} style={s.chatHeader} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
-                            <View style={s.chatHeaderLeft}>
-                                <View style={s.chatIconBg}>
-                                    <Sparkles size={18} color="#fff" />
+                    <KeyboardAvoidingView
+                        style={{ flex: 1 }}
+                        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                        keyboardVerticalOffset={Platform.OS === 'android' ? 0 : 0}
+                    >
+                        <SafeAreaView style={s.sheet} edges={['bottom']}>
+                            {/* Header */}
+                            <LinearGradient colors={['#7c3aed', '#4f46e5']} style={s.chatHeader} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
+                                <View style={s.chatHeaderLeft}>
+                                    <View style={s.chatIconBg}>
+                                        <Sparkles size={18} color="#fff" />
+                                    </View>
+                                    <View>
+                                        <Text style={s.chatTitle}>Vipul's AI</Text>
+                                        <Text style={s.chatSub}>Portfolio Assistant • Online</Text>
+                                    </View>
                                 </View>
-                                <View>
-                                    <Text style={s.chatTitle}>Vipul's AI</Text>
-                                    <Text style={s.chatSub}>Portfolio Assistant • Online</Text>
+                                <TouchableOpacity onPress={() => setVisible(false)} style={s.closeBtn}>
+                                    <X size={18} color="#fff" />
+                                </TouchableOpacity>
+                            </LinearGradient>
+
+                            {/* Messages */}
+                            <FlatList
+                                ref={flatListRef}
+                                data={messages}
+                                keyExtractor={(i) => i.id}
+                                renderItem={renderMessage}
+                                contentContainerStyle={{ padding: 16, paddingBottom: 8 }}
+                                onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
+                                style={{ flex: 1 }}
+                                keyboardShouldPersistTaps="handled"
+                            />
+
+                            {loading && (
+                                <View style={s.typingRow}>
+                                    <ActivityIndicator size="small" color={theme.primary} />
+                                    <Text style={s.typingTxt}>Thinking...</Text>
                                 </View>
-                            </View>
-                            <TouchableOpacity onPress={() => setVisible(false)} style={s.closeBtn}>
-                                <X size={18} color="#fff" />
-                            </TouchableOpacity>
-                        </LinearGradient>
+                            )}
 
-                        {/* Messages */}
-                        <FlatList
-                            ref={flatListRef}
-                            data={messages}
-                            keyExtractor={(i) => i.id}
-                            renderItem={renderMessage}
-                            contentContainerStyle={{ padding: 16, paddingBottom: 8 }}
-                            onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
-                            style={{ flex: 1 }}
-                        />
-
-                        {loading && (
-                            <View style={s.typingRow}>
-                                <ActivityIndicator size="small" color={theme.primary} />
-                                <Text style={s.typingTxt}>Thinking...</Text>
-                            </View>
-                        )}
-
-                        {/* Input */}
-                        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+                            {/* Input */}
                             <View style={s.inputRow}>
                                 <TextInput
                                     style={s.chatInput}
@@ -141,8 +146,8 @@ export default function Chatbot() {
                                     </LinearGradient>
                                 </TouchableOpacity>
                             </View>
-                        </KeyboardAvoidingView>
-                    </SafeAreaView>
+                        </SafeAreaView>
+                    </KeyboardAvoidingView>
                 </View>
             </Modal>
         </>
