@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import {
     View, Text, StyleSheet, ScrollView, TouchableOpacity,
-    Linking, Animated, Dimensions, StatusBar,
+    Linking, Animated, Dimensions, StatusBar, Image,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Github, Linkedin, Mail, MapPin, ArrowRight, Download, Sparkles } from 'lucide-react-native';
@@ -65,9 +65,10 @@ export default function HomeScreen() {
                     {/* Avatar */}
                     <Animated.View style={[s.avatarWrap, { opacity: fadeAnim, transform: [{ scale: scaleAnim }] }]}>
                         <LinearGradient colors={theme.gradientPrimary} style={s.avatarRing}>
-                            <View style={s.avatar}>
-                                <Text style={s.avatarText}>VK</Text>
-                            </View>
+                            <Image
+                                source={require('../../assets/profile.jpg')}
+                                style={s.avatar}
+                            />
                         </LinearGradient>
                         {/* Status badge */}
                         <View style={s.statusBadge}>
@@ -176,12 +177,10 @@ const makeStyles = (theme) => StyleSheet.create({
     },
     orb: { position: 'absolute', borderRadius: 999, opacity: 0.6 },
     avatarWrap: { alignItems: 'center', marginBottom: 22 },
-    avatarRing: { width: 110, height: 110, borderRadius: 55, padding: 3, justifyContent: 'center', alignItems: 'center' },
+    avatarRing: { width: 114, height: 114, borderRadius: 57, padding: 3, justifyContent: 'center', alignItems: 'center' },
     avatar: {
-        width: 104, height: 104, borderRadius: 52,
-        backgroundColor: theme.card, justifyContent: 'center', alignItems: 'center',
+        width: 108, height: 108, borderRadius: 54,
     },
-    avatarText: { fontSize: 38, fontWeight: '900', color: theme.primary },
     statusBadge: {
         flexDirection: 'row', alignItems: 'center', marginTop: 10,
         backgroundColor: theme.card, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 5,
