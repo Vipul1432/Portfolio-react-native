@@ -11,6 +11,7 @@ ios/
 .env.local
 .env.development
 .env.production
+eas.json
 *.pem
 *.p8
 *.keystore

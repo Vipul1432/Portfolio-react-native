@@ -1,0 +1,30 @@
+{
+    "cli": {
+        "version": ">= 18.0.5",
+        "appVersionSource": "remote"
+    },
+    "build": {
+        "development": {
+            "developmentClient": true,
+            "distribution": "internal",
+            "env": {
+                "EXPO_PUBLIC_OPENROUTER_API_KEY": "your_openrouter_api_key_here"
+            }
+        },
+        "preview": {
+            "distribution": "internal",
+            "env": {
+                "EXPO_PUBLIC_OPENROUTER_API_KEY": "your_openrouter_api_key_here"
+            }
+        },
+        "production": {
+            "autoIncrement": true,
+            "env": {
+                "EXPO_PUBLIC_OPENROUTER_API_KEY": "your_openrouter_api_key_here"
+            }
+        }
+    },
+    "submit": {
+        "production": {}
+    }
+}
