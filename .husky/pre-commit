@@ -1,0 +1,31 @@
+#!/usr/bin/env sh
+# Husky pre-commit hook
+# Scans staged files for secrets/credentials using gitleaks before every commit
+
+echo "🔐 Running gitleaks secret scan..."
+
+# Check if gitleaks is installed
+if ! command -v gitleaks &> /dev/null; then
+  echo ""
+  echo "⚠️  gitleaks not found. Install it to enable secret scanning:"
+  echo "   winget install gitleaks   (Windows)"
+  echo "   brew install gitleaks     (macOS)"
+  echo ""
+  echo "Skipping secret scan — please install gitleaks!"
+  exit 0
+fi
+
+# Run gitleaks on staged files only (fast, targeted scan)
+gitleaks protect --staged --config=.gitleaks.toml --verbose
+
+if [ $? -ne 0 ]; then
+  echo ""
+  echo "❌ COMMIT BLOCKED: Potential secrets/credentials detected!"
+  echo "   - Check the output above for details."
+  echo "   - Remove secrets and use environment variables instead."
+  echo "   - Reference .env.example for the correct pattern."
+  echo ""
+  exit 1
+fi
+
+echo "✅ No secrets detected. Proceeding with commit."

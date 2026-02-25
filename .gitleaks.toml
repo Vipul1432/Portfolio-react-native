@@ -1,0 +1,34 @@
+# Gitleaks configuration for pre-commit credential scanning
+title = "Portfolio-rn Gitleaks Config"
+
+[extend]
+useDefault = true  # Extends default ruleset (API keys, tokens, etc.)
+
+# Custom rules for common patterns in React Native / Expo
+[[rules]]
+id = "expo-api-key"
+description = "Expo / EAS API key"
+regex = '''EXPO_[A-Z_]+\s*=\s*[^\s'"]{10,}'''
+tags = ["expo", "key"]
+
+[[rules]]
+id = "google-services"
+description = "Google Services / Firebase key"
+regex = '''AIza[0-9A-Za-z\-_]{35}'''
+tags = ["google", "firebase"]
+
+[[rules]]
+id = "openrouter-key"
+description = "OpenRouter API key"
+regex = '''sk-or-[a-zA-Z0-9\-_]{20,}'''
+tags = ["openrouter", "ai"]
+
+# Allowlist - safe paths to ignore
+[allowlist]
+description = "Allowlisted paths"
+paths = [
+  '''.gitignore''',
+  '''\.env\.example''',
+  '''gitleaks\.toml''',
+  '''CHANGELOG\.md''',
+]

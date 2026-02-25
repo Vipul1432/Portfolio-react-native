@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Vipul Kumar",
+    "slug": "vipul-kumar-portfolio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#070711"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.vipulkumar.portfolio"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#070711"
+      },
+      "package": "com.vipulkumar.portfolio",
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "bda5fd8a-130f-4cd3-baa7-8404f2c1557a"
+      }
+    }
+  }
+}
